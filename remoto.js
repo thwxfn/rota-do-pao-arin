@@ -17,3 +17,8 @@ window.ROTA_REMOTO = {
     return texto ? JSON.parse(texto) : null;
   }
 };
+
+// Permite instalar o painel como app no celular e abrir sem sinal.
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
